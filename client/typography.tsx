@@ -22,7 +22,7 @@ const InMonoContext = createContext(false);
 const DefaultSelectableContext = createContext<boolean | undefined>(undefined);
 
 /**
- * Turns off the web default that makes display text selectable inside interactive
+ * Turns off the web and iOS default that makes display text selectable inside interactive
  * controls whose children may include nested text spans or badges.
  */
 export function NonSelectable({ children }: { children: React.ReactNode }) {
@@ -103,7 +103,8 @@ export const Text = forwardRef<RNText, TextProps>(function ScaledText(
   const inheritedSelectable = useContext(DefaultSelectableContext);
   const resolved = resolveTextStyle(style, typography, inMono);
   const resolvedSelectable =
-    selectable ?? (Platform?.OS === "web" ? (inheritedSelectable ?? true) : undefined);
+    selectable ??
+    (Platform?.OS === "web" || Platform?.OS === "ios" ? (inheritedSelectable ?? true) : undefined);
 
   let content = children;
   if (resolved.isMono) {

@@ -55,13 +55,15 @@ function findText(r: TestRenderer.ReactTestRenderer, content: string) {
 }
 
 describe("Text selectable defaults", () => {
-  it("defaults selectable to true on web", () => {
-    const r = mount("web", <Text>Copyable</Text>);
-    expect(findText(r, "Copyable").props.selectable).toBe(true);
+  it("defaults selectable to true on web and iOS", () => {
+    for (const os of ["web", "ios"] as const) {
+      const r = mount(os, <Text>Copyable</Text>);
+      expect(findText(r, "Copyable").props.selectable).toBe(true);
+    }
   });
 
-  it("leaves selectable undefined on iOS and Android unless explicitly set", () => {
-    for (const os of ["ios", "android"] as const) {
+  it("leaves selectable undefined on Android unless explicitly set", () => {
+    for (const os of ["android"] as const) {
       const r = mount(
         os,
         <>
@@ -90,7 +92,7 @@ describe("Text selectable defaults", () => {
     expect(findText(r, "Explicit").props.selectable).toBe(true);
   });
 
-  it("disables web default selection inside NonSelectable without altering mobile defaults", () => {
+  it("disables default selection inside NonSelectable on web and iOS without altering Android", () => {
     const web = mount(
       "web",
       <NonSelectable>
@@ -107,6 +109,14 @@ describe("Text selectable defaults", () => {
         <Text>Control</Text>
       </NonSelectable>,
     );
-    expect(findText(ios, "Control").props.selectable).toBeUndefined();
+    expect(findText(ios, "Control").props.selectable).toBe(false);
+
+    const android = mount(
+      "android",
+      <NonSelectable>
+        <Text>Control</Text>
+      </NonSelectable>,
+    );
+    expect(findText(android, "Control").props.selectable).toBeUndefined();
   });
 });

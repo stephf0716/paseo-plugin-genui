@@ -250,10 +250,10 @@ describe("Web text selection defaults and control opt-outs", () => {
     expect(findTextNode(r, "db/01.sql").props.selectable).toBe(true);
   });
 
-  it("leaves List row text selectable undefined on iOS", () => {
+  it("makes List row text selectable on iOS", () => {
     const r = mount("ios", <List props={{ items: [{ title: "Mobile row", detail: "Plain detail", value: "7" }] }} />);
-    expect(findTextNode(r, "Mobile row").props.selectable).toBeUndefined();
-    expect(findTextNode(r, "Plain detail").props.selectable).toBeUndefined();
-    expect(findTextNode(r, "7").props.selectable).toBeUndefined();
+    expect(findTextNode(r, "Mobile row").props.selectable).toBe(true);
+    expect(findTextNode(r, "Plain detail").props.selectable).toBe(true);
+    expect(findTextNode(r, "7").props.selectable).toBe(true);
   });
 });
